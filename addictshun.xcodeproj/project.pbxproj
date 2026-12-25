@@ -208,6 +208,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				77AC0003300A003200C0E2DD /* ShunAction */,
+				77AE0001300A003200C0E2DD /* Shared */,
 			);
 			name = ShunAction;
 			packageProductDependencies = (
@@ -230,6 +231,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				7714907D300A003200C0E2DD /* ShunBlock */,
+				77AE0001300A003200C0E2DD /* Shared */,
 			);
 			name = ShunBlock;
 			packageProductDependencies = (

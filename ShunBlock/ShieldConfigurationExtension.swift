@@ -25,14 +25,12 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
         case "com.atebits.Tweetie2":
             return shield(
                 title: "autopilot again?",
-                subtitle: "the feed will still be there after your next block",
-                reach: 0.6
+                subtitle: "the feed will still be there after your next block"
             )
         case "com.linkedin.LinkedIn":
             return shield(
                 title: "not right now",
-                subtitle: "your path isn't on this feed. do your next small thing",
-                reach: 1
+                subtitle: "your path isn't on this feed. do your next small thing"
             )
         default:
             return defaultShield()
@@ -58,8 +56,12 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
         )
     }
 
-    private func shield(title: String, subtitle: String, reach: CGFloat = 0.25) -> ShieldConfiguration {
-        ShieldConfiguration(
+    private func shield(title: String, subtitle: String) -> ShieldConfiguration {
+        // The branch climbs with each pull: your third try in 30 minutes crosses the red line.
+        let reaches: [CGFloat] = [0.25, 0.6, 1]
+        let reach = reaches[min(Pulls.recent().count, reaches.count - 1)]
+
+        return ShieldConfiguration(
             backgroundColor: .umber,
             icon: TimelineEmblem.image(reach: reach),
             title: ShieldConfiguration.Label(text: title, color: .paper),

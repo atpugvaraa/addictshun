@@ -12,9 +12,7 @@ import UserNotifications
 
 // Make sure that your class name matches the NSExtensionPrincipalClass in your Info.plist.
 class ShieldActionExtension: ShieldActionDelegate {
-    private static let pullsKey = "pullTimestamps"
     private static let lastNudgeKey = "lastNudgeAt"
-    private static let pullWindow: TimeInterval = 30 * 60
     private static let nudgeCooldown: TimeInterval = 20 * 60
     private static let pullsBeforeNudge = 3
 
@@ -49,13 +47,10 @@ class ShieldActionExtension: ShieldActionDelegate {
         let defaults = UserDefaults.standard
         let now = Date().timeIntervalSince1970
 
-        var pulls = (defaults.array(forKey: Self.pullsKey) as? [Double] ?? [])
-            .filter { now - $0 < Self.pullWindow }
-        pulls.append(now)
-        defaults.set(pulls, forKey: Self.pullsKey)
+        let pulls = Pulls.record()
 
         let lastNudge = defaults.double(forKey: Self.lastNudgeKey) // 0 when never nudged
-        guard pulls.count >= Self.pullsBeforeNudge, now - lastNudge > Self.nudgeCooldown else {
+        guard pulls >= Self.pullsBeforeNudge, now - lastNudge > Self.nudgeCooldown else {
             completionHandler(.close)
             return
         }

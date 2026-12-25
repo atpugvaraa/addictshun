@@ -10,7 +10,7 @@ import FamilyControls
 
 /// Lives in the app group so ShunMonitor can put the shields back while the app is closed.
 struct AddictionReliefStore {
-    private static let appGroup = "group.aaravgupta.addictshun"
+    static let appGroup = "group.aaravgupta.addictshun"
     private static let key = "blockState"
     private static let legacyKey = "selectedActivities"
 
