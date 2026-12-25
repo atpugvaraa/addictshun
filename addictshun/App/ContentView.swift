@@ -10,12 +10,13 @@ import FamilyControls
 import UserNotifications
 
 struct ContentView: View {
-    private let screenTimeService = ScreenTimeService()
-    @State private var selectedActivities = AddictionReliefStore.load()
+    @State private var blocks = BlockModel()
+    @State private var pickerSelection = FamilyActivitySelection()
     @State private var showAppPicker = false
 
     @Environment(DumpStore.self) private var store
     @Environment(AppRouter.self) private var router
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         @Bindable var router = router
@@ -32,6 +33,8 @@ struct ContentView: View {
                 } footer: {
                     Text("Write whatever's in your head. One line counts.")
                 }
+
+                UnlockSections(model: blocks)
 
                 if let top = store.topTriggerThisWeek {
                     Section("This week") {
@@ -52,15 +55,32 @@ struct ContentView: View {
             }
             .navigationTitle("addictshun")
             .toolbar {
-                Button("Blocked apps") { showAppPicker = true }
+                Button("Blocked apps") {
+                    pickerSelection = blocks.state.wanted
+                    showAppPicker = true
+                }
             }
             .sheet(isPresented: $showAppPicker) {
                 NavigationStack {
-                    FamilyActivityPicker(selection: $selectedActivities)
+                    FamilyActivityPicker(selection: $pickerSelection)
+                        .safeAreaInset(edge: .bottom) {
+                            Text("New blocks start right away. Unticked ones come off after 24 hours.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .padding()
+                        }
                         .navigationTitle("Blocked apps")
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
-                            Button("Done") { showAppPicker = false }
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button("Cancel") { showAppPicker = false }
+                            }
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button("Done") {
+                                    blocks.edit(to: pickerSelection)
+                                    showAppPicker = false
+                                }
+                            }
                         }
                 }
             }
@@ -70,7 +90,7 @@ struct ContentView: View {
         }
         .task {
             do {
-                try await screenTimeService.requestAuthorization()
+                try await blocks.requestAuthorization()
             } catch {
                 print(error.localizedDescription)
             }
@@ -80,9 +100,12 @@ struct ContentView: View {
                 print("Notification authorization failed: \(error.localizedDescription)")
             }
         }
-        .onChange(of: selectedActivities) {
-            screenTimeService.applyShield(to: selectedActivities)
-            AddictionReliefStore.save(selectedActivities)
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            while !Task.isCancelled {
+                await blocks.refresh()
+                try? await Task.sleep(for: .seconds(3))
+            }
         }
     }
 }
