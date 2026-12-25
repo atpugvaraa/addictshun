@@ -7,12 +7,20 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		77AC000B300A003200C0E2DD /* ShunAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 77AC0002300A003200C0E2DD /* ShunAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7714907A300A003200C0E2DD /* ManagedSettings.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 77149079300A003200C0E2DD /* ManagedSettings.framework */; };
 		7714907C300A003200C0E2DD /* ManagedSettingsUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7714907B300A003200C0E2DD /* ManagedSettingsUI.framework */; };
 		77149084300A003200C0E2DD /* ShunBlock.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 77149077300A003200C0E2DD /* ShunBlock.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		77AC000C300A003200C0E2DD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 77FCF3752D7360FF00E2C394 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 77AC0001300A003200C0E2DD;
+			remoteInfo = ShunAction;
+		};
 		77149082300A003200C0E2DD /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 77FCF3752D7360FF00E2C394 /* Project object */;
@@ -30,6 +38,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				77149084300A003200C0E2DD /* ShunBlock.appex in Embed Foundation Extensions */,
+				77AC000B300A003200C0E2DD /* ShunAction.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -37,6 +46,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		77AC0002300A003200C0E2DD /* ShunAction.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShunAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		77149077300A003200C0E2DD /* ShunBlock.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShunBlock.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		77149079300A003200C0E2DD /* ManagedSettings.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ManagedSettings.framework; path = System/Library/Frameworks/ManagedSettings.framework; sourceTree = SDKROOT; };
 		7714907B300A003200C0E2DD /* ManagedSettingsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ManagedSettingsUI.framework; path = System/Library/Frameworks/ManagedSettingsUI.framework; sourceTree = SDKROOT; };
@@ -44,6 +54,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		77AC0004300A003200C0E2DD /* Exceptions for "ShunAction" folder in "ShunAction" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 77AC0001300A003200C0E2DD /* ShunAction */;
+		};
 		77149085300A003200C0E2DD /* Exceptions for "ShunBlock" folder in "ShunBlock" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -54,6 +71,14 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		77AC0003300A003200C0E2DD /* ShunAction */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				77AC0004300A003200C0E2DD /* Exceptions for "ShunAction" folder in "ShunAction" target */,
+			);
+			path = ShunAction;
+			sourceTree = "<group>";
+		};
 		7714907D300A003200C0E2DD /* ShunBlock */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -70,6 +95,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		77AC0006300A003200C0E2DD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		77149074300A003200C0E2DD /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -103,6 +135,7 @@
 			children = (
 				77FCF37F2D7360FF00E2C394 /* addictshun */,
 				7714907D300A003200C0E2DD /* ShunBlock */,
+				77AC0003300A003200C0E2DD /* ShunAction */,
 				77149078300A003200C0E2DD /* Frameworks */,
 				77FCF37E2D7360FF00E2C394 /* Products */,
 			);
@@ -113,6 +146,7 @@
 			children = (
 				77FCF37D2D7360FF00E2C394 /* addictshun.app */,
 				77149077300A003200C0E2DD /* ShunBlock.appex */,
+				77AC0002300A003200C0E2DD /* ShunAction.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -120,6 +154,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		77AC0001300A003200C0E2DD /* ShunAction */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 77AC0008300A003200C0E2DD /* Build configuration list for PBXNativeTarget "ShunAction" */;
+			buildPhases = (
+				77AC0005300A003200C0E2DD /* Sources */,
+				77AC0006300A003200C0E2DD /* Frameworks */,
+				77AC0007300A003200C0E2DD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				77AC0003300A003200C0E2DD /* ShunAction */,
+			);
+			name = ShunAction;
+			packageProductDependencies = (
+			);
+			productName = ShunAction;
+			productReference = 77AC0002300A003200C0E2DD /* ShunAction.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		77149076300A003200C0E2DD /* ShunBlock */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 77149086300A003200C0E2DD /* Build configuration list for PBXNativeTarget "ShunBlock" */;
@@ -155,6 +211,7 @@
 			);
 			dependencies = (
 				77149083300A003200C0E2DD /* PBXTargetDependency */,
+				77AC000D300A003200C0E2DD /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				77FCF37F2D7360FF00E2C394 /* addictshun */,
@@ -176,6 +233,9 @@
 				LastSwiftUpdateCheck = 2660;
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
+					77AC0001300A003200C0E2DD = {
+						CreatedOnToolsVersion = 27.2;
+					};
 					77149076300A003200C0E2DD = {
 						CreatedOnToolsVersion = 26.6;
 					};
@@ -200,11 +260,19 @@
 			targets = (
 				77FCF37C2D7360FF00E2C394 /* addictshun */,
 				77149076300A003200C0E2DD /* ShunBlock */,
+				77AC0001300A003200C0E2DD /* ShunAction */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		77AC0007300A003200C0E2DD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		77149075300A003200C0E2DD /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -222,6 +290,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		77AC0005300A003200C0E2DD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		77149073300A003200C0E2DD /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -239,6 +314,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		77AC000D300A003200C0E2DD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 77AC0001300A003200C0E2DD /* ShunAction */;
+			targetProxy = 77AC000C300A003200C0E2DD /* PBXContainerItemProxy */;
+		};
 		77149083300A003200C0E2DD /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 77149076300A003200C0E2DD /* ShunBlock */;
@@ -247,6 +327,66 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		77AC0009300A003200C0E2DD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShunAction/ShunAction.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3YK32DPS3W;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShunAction/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ShunAction;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = aaravgupta.addictshun.ShunAction;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		77AC000A300A003200C0E2DD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShunAction/ShunAction.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3YK32DPS3W;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShunAction/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ShunAction;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = aaravgupta.addictshun.ShunAction;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		77149087300A003200C0E2DD /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -497,6 +637,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		77AC0008300A003200C0E2DD /* Build configuration list for PBXNativeTarget "ShunAction" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				77AC0009300A003200C0E2DD /* Debug */,
+				77AC000A300A003200C0E2DD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		77149086300A003200C0E2DD /* Build configuration list for PBXNativeTarget "ShunBlock" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
