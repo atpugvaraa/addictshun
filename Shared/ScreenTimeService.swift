@@ -18,29 +18,42 @@ class ScreenTimeService {
         try await AuthorizationCenter.shared.requestAuthorization(for: .individual)
     }
 
-    func applyShield(to selection: FamilyActivitySelection) {
-        store.shield.applications = selection.applicationTokens
-        store.shield.webDomains = selection.webDomainTokens
+    func applyShield(for state: BlockState, at now: Date = .now) {
+        let shielded = state.shielded(at: now)
+        store.shield.applications = shielded.applicationTokens
+        store.shield.webDomains = shielded.webDomainTokens
         // Otherwise moving the clock forward would skip the waits.
-        store.dateAndTime.requireAutomaticDateAndTime = selection.isEmpty ? nil : true
+        store.dateAndTime.requireAutomaticDateAndTime = state.blocked.isEmpty ? nil : true
     }
 
-    func liftShield() {
-        store.shield.applications = nil
-        store.shield.webDomains = nil
-    }
-
-    /// Asks the system to wake ShunMonitor when the pass ends. Schedules can't be shorter than
-    /// 15 minutes, so the end warning marks the end of the pass and the real end is a backup.
+    /// Asks the system to wake ShunMonitor when the pass ends.
     func scheduleRelock(now: Date = .now) throws {
+        try schedule(DeviceActivityName("pass"), opening: now)
+    }
+
+    /// Asks the system to wake ShunMonitor when each unticked block opens and closes.
+    func scheduleRemovals(_ removals: [BlockState.Removal]) throws {
+        let center = DeviceActivityCenter()
+        let prefix = "untick-"
+        let names = removals.map { DeviceActivityName(prefix + $0.id.uuidString) }
+        let running = center.activities
+        center.stopMonitoring(running.filter { $0.rawValue.hasPrefix(prefix) && !names.contains($0) })
+        for (name, removal) in zip(names, removals) where !running.contains(name) {
+            try schedule(name, opening: removal.readyAt)
+        }
+    }
+
+    /// Schedules can't be shorter than 15 minutes, so the end warning marks the end of the
+    /// 5 minutes and the real end is a backup.
+    private func schedule(_ name: DeviceActivityName, opening start: Date) throws {
         let length: TimeInterval = 15 * 60
         let parts: Set<Calendar.Component> = [.year, .month, .day, .hour, .minute, .second]
         let schedule = DeviceActivitySchedule(
-            intervalStart: Calendar.current.dateComponents(parts, from: now),
-            intervalEnd: Calendar.current.dateComponents(parts, from: now + length),
+            intervalStart: Calendar.current.dateComponents(parts, from: start),
+            intervalEnd: Calendar.current.dateComponents(parts, from: start + length),
             repeats: false,
             warningTime: DateComponents(second: Int(length - BlockState.passLength))
         )
-        try DeviceActivityCenter().startMonitoring(DeviceActivityName("pass"), during: schedule)
+        try DeviceActivityCenter().startMonitoring(name, during: schedule)
     }
 }

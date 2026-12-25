@@ -23,7 +23,7 @@ struct UnlockSections: View {
                         Text("\(steps) of \(BlockState.stepsPerPass) steps")
                     }
                 }
-                if let problem = model.problem {
+                ForEach([model.openProblem, model.problem].compactMap { $0 }, id: \.self) { problem in
                     Text(problem)
                         .foregroundStyle(.secondary)
                 }
@@ -37,22 +37,33 @@ struct UnlockSections: View {
         if !model.state.removals.isEmpty {
             Section {
                 ForEach(model.state.removals) { removal in
-                    HStack {
-                        VStack(alignment: .leading) {
-                            Text("^[\(removal.selection.count) block](inflect: true)")
-                            Text(removal.readyAt, format: .dateTime.weekday().hour().minute())
+                    // Ticks so the row changes over when its 5 minutes start.
+                    TimelineView(.periodic(from: .now, by: 1)) { context in
+                        let isOpen = removal.isOpen(at: context.date)
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text("^[\(removal.selection.count) block](inflect: true)")
+                                Group {
+                                    if isOpen {
+                                        Text("Open for \(Text(timerInterval: context.date...removal.endsAt, countsDown: true))")
+                                            .monospacedDigit()
+                                    } else {
+                                        Text("Opens at \(removal.readyAt, format: .dateTime.hour().minute())")
+                                    }
+                                }
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button(isOpen ? "Block now" : "Keep blocked") { model.keepBlocked(removal.id) }
+                                .buttonStyle(.bordered)
                         }
-                        Spacer()
-                        Button("Keep blocked") { model.keepBlocked(removal.id) }
-                            .buttonStyle(.bordered)
                     }
                 }
             } header: {
-                Text("Coming off")
+                Text("Unticked")
             } footer: {
-                Text("These stay blocked until then. Open addictshun after that to finish.")
+                Text("Each one opens at its time for 5 minutes, then blocks itself again.")
             }
         }
     }

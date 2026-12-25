@@ -15,8 +15,11 @@ final class BlockModel {
     /// Steps since the last pass ended. nil until the first reading, or if steps can't be read.
     private(set) var steps: Int?
     private(set) var problem: String?
+    /// Why something couldn't be opened. Separate so the next step reading doesn't clear it.
+    private(set) var openProblem: String?
 
     @ObservationIgnored private let screenTime = ScreenTimeService()
+    @ObservationIgnored private var lastShielded: FamilyActivitySelection?
     @ObservationIgnored private let pedometer = CMPedometer()
 
     init() {
@@ -25,6 +28,7 @@ final class BlockModel {
         if saved != nil {
             _ = state.settle()
             saveAndApply()
+            try? screenTime.scheduleRemovals(state.removals)
         }
     }
 
@@ -39,7 +43,7 @@ final class BlockModel {
     }
 
     func refresh() async {
-        if state.settle() { saveAndApply() }
+        if state.settle() || state.shielded() != lastShielded { saveAndApply() }
         guard !state.blocked.isEmpty, state.openUntil == nil else { return }
 
         guard CMPedometer.isStepCountingAvailable() else {
@@ -62,7 +66,20 @@ final class BlockModel {
     }
 
     func edit(to selection: FamilyActivitySelection) {
-        state.edit(to: selection)
+        openProblem = nil
+        var next = state
+        next.edit(to: selection)
+        do {
+            // Only let something open later if it's set to lock again.
+            guard next.removals.isEmpty || AddictionReliefStore.isShared else { throw CocoaError(.featureUnsupported) }
+            try screenTime.scheduleRemovals(next.removals)
+            state = next
+        } catch {
+            // Keep the new blocks, skip the unticking.
+            state.edit(to: state.wanted.union(selection))
+            openProblem = "Couldn't set the timer to lock those again, so they stay blocked. Try again."
+            print("Untick schedule failed: \(error.localizedDescription)")
+        }
         saveAndApply()
     }
 
@@ -73,20 +90,24 @@ final class BlockModel {
 
     func startPass() {
         guard AddictionReliefStore.isShared else {
-            problem = "This install is missing its app group, so it couldn't lock again after."
+            openProblem = "This install is missing its app group, so it couldn't lock again after."
             return
         }
         var next = state
         guard next.startPass(steps: steps ?? 0) else { return }
         do {
+            // Saved first because ShunMonitor reads it as soon as the schedule starts.
+            AddictionReliefStore.save(next)
             // Only open up once something is set to lock it again.
             try screenTime.scheduleRelock()
         } catch {
-            problem = "Couldn't set the 5 minute timer, so everything stays blocked. Try again."
+            AddictionReliefStore.save(state)
+            openProblem = "Couldn't set the 5 minute timer, so everything stays blocked. Try again."
             print("Relock schedule failed: \(error.localizedDescription)")
             return
         }
         state = next
+        openProblem = nil
         steps = nil
         saveAndApply()
     }
@@ -105,7 +126,7 @@ final class BlockModel {
 
     private func saveAndApply() {
         AddictionReliefStore.save(state)
-        screenTime.applyShield(to: state.blocked)
-        if state.openUntil != nil { screenTime.liftShield() }
+        screenTime.applyShield(for: state)
+        lastShielded = state.shielded()
     }
 }

@@ -64,7 +64,7 @@ struct ContentView: View {
                 NavigationStack {
                     FamilyActivityPicker(selection: $pickerSelection)
                         .safeAreaInset(edge: .bottom) {
-                            Text("New blocks start right away. Unticked ones come off after 24 hours.")
+                            Text("New blocks start right away. Unticked ones open after 1 hour, for 5 minutes, then block again.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                                 .padding()
