@@ -5,7 +5,7 @@
 //  Created by Aarav Gupta on 17/07/26.
 //
 //  Every shield has two buttons. Button handling lives in the ShunAction extension:
-//  - primary ("close it") closes the shield and counts as one pull
+//  - primary ("prune this branch") closes the shield and counts as one pull
 //  - secondary ("write it down instead") posts a notification that opens the Dump screen
 //
 
@@ -25,12 +25,14 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
         case "com.atebits.Tweetie2":
             return shield(
                 title: "autopilot again?",
-                subtitle: "the feed will still be there after your next block"
+                subtitle: "the feed will still be there after your next block",
+                reach: 0.6
             )
         case "com.linkedin.LinkedIn":
             return shield(
                 title: "not right now",
-                subtitle: "your path isn't on this feed. do your next small thing"
+                subtitle: "your path isn't on this feed. do your next small thing",
+                reach: 1
             )
         default:
             return defaultShield()
@@ -51,20 +53,20 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
 
     private func defaultShield() -> ShieldConfiguration {
         shield(
-            title: "you blocked this on purpose",
-            subtitle: "close it, or write down what you wanted from it"
+            title: "you branched off",
+            subtitle: "what were you doing right before this?"
         )
     }
 
-    private func shield(title: String, subtitle: String) -> ShieldConfiguration {
+    private func shield(title: String, subtitle: String, reach: CGFloat = 0.25) -> ShieldConfiguration {
         ShieldConfiguration(
-            backgroundBlurStyle: .systemUltraThinMaterialDark,
-            backgroundColor: .black,
-            title: ShieldConfiguration.Label(text: title, color: .white),
-            subtitle: ShieldConfiguration.Label(text: subtitle, color: .white),
-            primaryButtonLabel: ShieldConfiguration.Label(text: "close it", color: .white),
-            primaryButtonBackgroundColor: .systemBlue.withAlphaComponent(0.35),
-            secondaryButtonLabel: ShieldConfiguration.Label(text: "write it down instead", color: .white)
+            backgroundColor: .umber,
+            icon: TimelineEmblem.image(reach: reach),
+            title: ShieldConfiguration.Label(text: title, color: .paper),
+            subtitle: ShieldConfiguration.Label(text: subtitle, color: .paper.withAlphaComponent(0.72)),
+            primaryButtonLabel: ShieldConfiguration.Label(text: "prune this branch", color: .crt),
+            primaryButtonBackgroundColor: .amber,
+            secondaryButtonLabel: ShieldConfiguration.Label(text: "write it down instead", color: .amber)
         )
     }
 }

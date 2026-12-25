@@ -3,7 +3,7 @@
 //  ShunAction
 //
 //  Handles the two shield buttons configured in ShunBlock:
-//  - primary ("close it"): counts a pull; 3 pulls in 30 min nudges you to write it down
+//  - primary ("prune this branch"): counts a pull; 3 pulls in 30 min nudges you to write it down
 //  - secondary ("write it down instead"): posts a notification that opens the Dump screen
 //
 
