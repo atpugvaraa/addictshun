@@ -21,84 +21,92 @@ struct DumpView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    if fromUrge {
-                        Text("You were reaching for an app. Get what's in your head out first.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(fromUrge ? "you were reaching for something. what is it?" : "what's in your head?")
+                        .font(.title3.bold())
+                        .foregroundStyle(Color.paper)
 
                     TextEditor(text: $text)
                         .focused($editorFocused)
-                        .frame(minHeight: 200)
-                        .padding(8)
-                        .background(.quaternary.opacity(0.5), in: .rect(cornerRadius: 12))
+                        .scrollContentBackground(.hidden)
+                        .foregroundStyle(Color.paper)
+                        .frame(height: 110)
+                        .padding(10)
+                        .background(Color.crt, in: .rect(cornerRadius: 18))
                         .overlay(alignment: .topLeading) {
                             if text.isEmpty {
                                 Text("Hindi, English, half sentences. Nobody reads this but you.")
-                                    .foregroundStyle(.tertiary)
-                                    .padding(.top, 16)
-                                    .padding(.leading, 13)
+                                    .foregroundStyle(Color.paper.opacity(0.4))
+                                    .padding(.top, 18)
+                                    .padding(.horizontal, 15)
                                     .allowsHitTesting(false)
                             }
                         }
 
-                    Text("What came right before?")
-                        .font(.subheadline.weight(.semibold))
+                    Text("what came right before?")
+                        .font(.headline)
+                        .foregroundStyle(Color.paper)
 
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 8)], alignment: .leading, spacing: 8) {
-                        ForEach(DumpTrigger.allCases) { option in
-                            Button(option.label) {
-                                trigger = (trigger == option) ? nil : option
+                    // One row, so it stays above the keyboard.
+                    ScrollView(.horizontal) {
+                        HStack(spacing: 8) {
+                            ForEach(DumpTrigger.allCases) { option in
+                                chip(option)
                             }
-                            .buttonStyle(.bordered)
-                            .tint(trigger == option ? .accentColor : .secondary)
                         }
                     }
+                    .scrollIndicators(.hidden)
+                    .scrollClipDisabled()
                 }
-                .padding()
+                .frame(maxWidth: 500)
+                .padding(.horizontal, 24)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
             }
-            .navigationTitle("Dump it out")
+            .safeAreaInset(edge: .bottom) {
+                Button("save note") {
+                    store.add(Dump(
+                        text: text.trimmingCharacters(in: .whitespacesAndNewlines),
+                        trigger: trigger,
+                        cameFromUrge: fromUrge
+                    ))
+                    dismiss()
+                }
+                .buttonStyle(ShieldButtonStyle())
+                .disabled(!canSave)
+                .frame(maxWidth: 500)
+                .padding(.horizontal, 24)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
+                .background(Color.umber)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .background(Color.umber)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
-                        store.add(Dump(
-                            text: text.trimmingCharacters(in: .whitespacesAndNewlines),
-                            trigger: trigger,
-                            cameFromUrge: fromUrge
-                        ))
-                        dismiss()
-                    }
-                    .disabled(!canSave)
-                }
             }
             .onAppear { editorFocused = true }
         }
+        .tint(.amber)
+        .preferredColorScheme(.dark)
     }
-}
 
-struct DumpRow: View {
-    let dump: Dump
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(dump.text)
-                .lineLimit(3)
-            HStack(spacing: 6) {
-                Text(dump.createdAt, format: .dateTime.day().month().hour().minute())
-                if let trigger = dump.trigger {
-                    Text("· \(trigger.label)")
-                }
-                if dump.cameFromUrge {
-                    Text("· from a nudge")
-                }
-            }
-            .font(.caption)
-            .foregroundStyle(.secondary)
+    private func chip(_ option: DumpTrigger) -> some View {
+        let selected = trigger == option
+        return Button {
+            trigger = selected ? nil : option
+        } label: {
+            Text(option.label)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(selected ? Color.crt : .paper)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 44)
+                .background(selected ? Color.amber : .walnut, in: .capsule)
         }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

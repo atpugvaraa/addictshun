@@ -7,19 +7,6 @@
 
 import UIKit
 
-extension UIColor {
-    private convenience init(hex: Int) {
-        self.init(red: CGFloat(hex >> 16 & 255) / 255, green: CGFloat(hex >> 8 & 255) / 255, blue: CGFloat(hex & 255) / 255, alpha: 1)
-    }
-
-    static let umber = UIColor(hex: 0x22150E)
-    static let crt = UIColor(hex: 0x160D08)
-    static let walnut = UIColor(hex: 0x4A2E1C)
-    static let amber = UIColor(hex: 0xF2A33A)
-    static let paper = UIColor(hex: 0xEAD9B8)
-    static let redline = UIColor(hex: 0xD4532E)
-}
-
 enum TimelineEmblem {
     /// The largest icon iOS shows on a shield is 120 x 80 points, so the art fills that exactly.
     static let size = CGSize(width: 120, height: 80)
@@ -50,7 +37,7 @@ enum TimelineEmblem {
         }
         let limit = segment(CGPoint(x: 8, y: 182), CGPoint(x: 352, y: 182))
         limit.setLineDash([15, 11], count: 2, phase: 0)
-        stroke(limit, .redline, 5)
+        stroke(limit, .redline, 4)
 
         // The timeline: a few strands that wander and rejoin, kept quiet so the branch stands out.
         for strand in 0..<4 {
@@ -60,7 +47,7 @@ enum TimelineEmblem {
                 let y = 56 + sin(x / (23 + k * 4) + k * 1.7) * (2 + k * 1.4) + sin(x / 9 + k * 4)
                 if x == 0 { path.move(to: CGPoint(x: x, y: y)) } else { path.addLine(to: CGPoint(x: x, y: y)) }
             }
-            stroke(path, .amber.withAlphaComponent(strand == 0 ? 0.6 : 0.3), strand == 0 ? 6 : 2.5)
+            stroke(path, .amber.withAlphaComponent(strand == 0 ? 0.6 : 0.3), strand == 0 ? 4.5 : 2)
         }
 
         // The branch peels off toward the red line.
@@ -74,14 +61,14 @@ enum TimelineEmblem {
                 controlPoint1: CGPoint(x: start.x + 88, y: start.y + offset * 0.3),
                 controlPoint2: CGPoint(x: end.x - 50 + offset, y: end.y - 74)
             )
-            stroke(branch, i == 2 ? .amber : .amber.withAlphaComponent(0.5), i == 2 ? 12 : 3.5)
+            stroke(branch, i == 2 ? .amber : .amber.withAlphaComponent(0.5), i == 2 ? 7 : 2.5)
         }
-        let tip = UIBezierPath(ovalIn: CGRect(x: end.x - 15, y: end.y - 15, width: 30, height: 30))
+        let tip = UIBezierPath(ovalIn: CGRect(x: end.x - 12, y: end.y - 12, width: 24, height: 24))
         UIColor.crt.setFill()
         tip.fill()
-        stroke(tip, reach > 0.75 ? .redline : .amber, 9)
+        stroke(tip, reach > 0.75 ? .redline : .amber, 6)
         UIColor.paper.setFill()
-        UIBezierPath(ovalIn: CGRect(x: start.x - 11, y: start.y - 11, width: 22, height: 22)).fill()
+        UIBezierPath(ovalIn: CGRect(x: start.x - 9, y: start.y - 9, width: 18, height: 18)).fill()
     }
 
     private static func segment(_ from: CGPoint, _ to: CGPoint) -> UIBezierPath {
