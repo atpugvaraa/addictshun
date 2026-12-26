@@ -21,62 +21,67 @@ extension UIColor {
 }
 
 enum TimelineEmblem {
+    /// The largest icon iOS shows on a shield is 120 x 80 points, so the art fills that exactly.
+    static let size = CGSize(width: 120, height: 80)
+
     /// `reach` is how far the branch has climbed, 0...1. Above 0.75 it has crossed the red line.
-    static func image(reach: CGFloat, side: CGFloat = 180) -> UIImage {
-        UIGraphicsImageRenderer(size: CGSize(width: side, height: side)).image { renderer in
-            // Drawn on a 300 point grid with y going up.
-            renderer.cgContext.translateBy(x: 0, y: side)
-            renderer.cgContext.scaleBy(x: side / 300, y: -side / 300)
+    static func image(reach: CGFloat) -> UIImage {
+        UIGraphicsImageRenderer(size: size).image { renderer in
+            // Drawn on a 360 x 240 grid with y going up.
+            renderer.cgContext.translateBy(x: 0, y: size.height)
+            renderer.cgContext.scaleBy(x: size.width / 360, y: -size.height / 240)
             draw(reach: reach, in: renderer.cgContext)
         }
     }
 
     private static func draw(reach: CGFloat, in context: CGContext) {
         UIColor.walnut.setFill()
-        UIBezierPath(roundedRect: CGRect(x: 0, y: 0, width: 300, height: 300), cornerRadius: 46).fill()
-        let glass = UIBezierPath(roundedRect: CGRect(x: 16, y: 16, width: 268, height: 268), cornerRadius: 34)
+        UIBezierPath(roundedRect: CGRect(x: 0, y: 0, width: 360, height: 240), cornerRadius: 36).fill()
+        let glass = UIBezierPath(roundedRect: CGRect(x: 8, y: 8, width: 344, height: 224), cornerRadius: 29)
         UIColor.crt.setFill()
         glass.fill()
         glass.addClip()
 
-        for i in stride(from: CGFloat(48), to: 284, by: 34) {
-            stroke(segment(CGPoint(x: i, y: 16), CGPoint(x: i, y: 284)), .amber.withAlphaComponent(0.09), 1)
-            stroke(segment(CGPoint(x: 16, y: i), CGPoint(x: 284, y: i)), .amber.withAlphaComponent(0.09), 1)
+        for x in stride(from: CGFloat(48), to: 352, by: 44) {
+            stroke(segment(CGPoint(x: x, y: 8), CGPoint(x: x, y: 232)), .amber.withAlphaComponent(0.1), 1.5)
         }
-        let limit = segment(CGPoint(x: 16, y: 226), CGPoint(x: 284, y: 226))
-        limit.setLineDash([9, 7], count: 2, phase: 0)
-        stroke(limit, .redline, 3)
+        for y in stride(from: CGFloat(52), to: 232, by: 44) {
+            stroke(segment(CGPoint(x: 8, y: y), CGPoint(x: 352, y: y)), .amber.withAlphaComponent(0.1), 1.5)
+        }
+        let limit = segment(CGPoint(x: 8, y: 182), CGPoint(x: 352, y: 182))
+        limit.setLineDash([15, 11], count: 2, phase: 0)
+        stroke(limit, .redline, 5)
 
-        // The timeline: several strands that wander and rejoin.
-        for strand in 0..<5 {
+        // The timeline: a few strands that wander and rejoin, kept quiet so the branch stands out.
+        for strand in 0..<4 {
             let k = CGFloat(strand)
             let path = UIBezierPath()
-            for x in stride(from: CGFloat(0), through: 300, by: 3) {
-                let y = 104 + sin(x / (19 + k * 3) + k * 1.7) * (1.5 + k) + sin(x / 7 + k * 4) * 0.8
+            for x in stride(from: CGFloat(0), through: 360, by: 3) {
+                let y = 56 + sin(x / (23 + k * 4) + k * 1.7) * (2 + k * 1.4) + sin(x / 9 + k * 4)
                 if x == 0 { path.move(to: CGPoint(x: x, y: y)) } else { path.addLine(to: CGPoint(x: x, y: y)) }
             }
-            stroke(path, strand == 0 ? .amber : .amber.withAlphaComponent(0.45), strand == 0 ? 4.5 : 1.4)
+            stroke(path, .amber.withAlphaComponent(strand == 0 ? 0.6 : 0.3), strand == 0 ? 6 : 2.5)
         }
 
         // The branch peels off toward the red line.
-        let start = CGPoint(x: 96, y: 104)
-        let end = CGPoint(x: 152 + 92 * reach, y: 130 + 128 * reach)
-        for (i, offset) in [CGFloat(0), 9, -8].enumerated() {
+        let start = CGPoint(x: 74, y: 56)
+        let end = CGPoint(x: 192 + 122 * reach, y: 104 + 108 * reach)
+        for (i, offset) in [CGFloat(14), -13, 0].enumerated() {
             let branch = UIBezierPath()
             branch.move(to: start)
             branch.addCurve(
                 to: CGPoint(x: end.x + offset, y: end.y - abs(offset) * 1.3),
-                controlPoint1: CGPoint(x: start.x + 62, y: start.y + offset * 0.3),
-                controlPoint2: CGPoint(x: end.x - 42 + offset, y: end.y - 66)
+                controlPoint1: CGPoint(x: start.x + 88, y: start.y + offset * 0.3),
+                controlPoint2: CGPoint(x: end.x - 50 + offset, y: end.y - 74)
             )
-            stroke(branch, i == 0 ? .amber : .amber.withAlphaComponent(0.5), i == 0 ? 4.5 : 1.6)
+            stroke(branch, i == 2 ? .amber : .amber.withAlphaComponent(0.5), i == 2 ? 12 : 3.5)
         }
-        let tip = UIBezierPath(ovalIn: CGRect(x: end.x - 8, y: end.y - 8, width: 16, height: 16))
+        let tip = UIBezierPath(ovalIn: CGRect(x: end.x - 15, y: end.y - 15, width: 30, height: 30))
         UIColor.crt.setFill()
         tip.fill()
-        stroke(tip, reach > 0.75 ? .redline : .amber, 4)
+        stroke(tip, reach > 0.75 ? .redline : .amber, 9)
         UIColor.paper.setFill()
-        UIBezierPath(ovalIn: CGRect(x: start.x - 6, y: start.y - 6, width: 12, height: 12)).fill()
+        UIBezierPath(ovalIn: CGRect(x: start.x - 11, y: start.y - 11, width: 22, height: 22)).fill()
     }
 
     private static func segment(_ from: CGPoint, _ to: CGPoint) -> UIBezierPath {

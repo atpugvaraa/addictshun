@@ -62,6 +62,8 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
         let reach = reaches[min(Pulls.recent().count, reaches.count - 1)]
 
         return ShieldConfiguration(
+            // Without a style iOS lays a thick grey material over the colour.
+            backgroundBlurStyle: .systemUltraThinMaterialDark,
             backgroundColor: .umber,
             icon: TimelineEmblem.image(reach: reach),
             title: ShieldConfiguration.Label(text: title, color: .paper),
