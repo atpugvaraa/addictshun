@@ -25,8 +25,8 @@ struct ContentView: View {
 
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    TimelineMonitor(progress: progress)
+                VStack(spacing: 24) {
+                    device
                     status
                     PendingRemovals(model: blocks)
                 }
@@ -41,6 +41,11 @@ struct ContentView: View {
             .navigationTitle("addictshun")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("addictshun")
+                        .font(.signage(20, relativeTo: .headline))
+                        .foregroundStyle(Color.paper)
+                }
                 ToolbarItem(placement: .topBarLeading) {
                     NavigationLink {
                         NotesView()
@@ -80,49 +85,44 @@ struct ContentView: View {
         }
     }
 
-    private var progress: Double {
-        if blocks.state.blocked.isEmpty { return 0 }
-        if blocks.state.openUntil != nil { return 1 }
-        return Double(blocks.steps ?? 0) / Double(BlockState.stepsPerPass)
+    @ViewBuilder
+    private var device: some View {
+        if blocks.state.blocked.isEmpty {
+            TemPad(value: Text("0"), unit: "apps blocked")
+        } else if let end = blocks.state.openUntil {
+            TemPad(value: Text(timerInterval: Date.now...max(end, .now), countsDown: true), unit: "left, then it locks")
+        } else if blocks.canStartPass {
+            TemPad(value: Text("5:00"), unit: "minutes earned")
+        } else if let steps = blocks.steps {
+            TemPad(value: Text(BlockState.stepsPerPass - steps, format: .number), unit: "steps to go")
+        } else {
+            TemPad(value: Text(BlockState.stepsPerPass, format: .number), unit: "steps earn 5 minutes")
+        }
     }
 
     private var status: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if blocks.state.blocked.isEmpty {
-                headline("nothing is blocked yet")
-                detail("Pick the apps that pull you off your day.")
-            } else if let end = blocks.state.openUntil {
-                headline("open for \(Text(timerInterval: Date.now...max(end, .now), countsDown: true))")
-                detail("Everything blocks itself again when this ends.")
-            } else if blocks.canStartPass {
-                headline("you walked it")
-                detail("5 minutes are yours. They don't stack, so use them when you mean to.")
-            } else if let steps = blocks.steps {
-                headline("\(BlockState.stepsPerPass - steps) steps to go")
-                detail("\(steps) of \(BlockState.stepsPerPass) walked. That earns 5 minutes.")
-            } else {
-                headline("your apps are blocked")
-                detail("Walk \(BlockState.stepsPerPass) steps to earn 5 minutes.")
+        VStack(spacing: 8) {
+            Group {
+                if blocks.state.blocked.isEmpty {
+                    Text("Pick the apps that pull you off your day.")
+                } else if blocks.state.openUntil != nil {
+                    Text("Everything blocks again on its own.")
+                } else if blocks.canStartPass {
+                    Text("It doesn't stack, so use it when you mean to.")
+                } else if let steps = blocks.steps {
+                    Text("\(steps) of \(BlockState.stepsPerPass) walked.")
+                } else {
+                    Text("Your apps are blocked until you walk.")
+                }
             }
+            .foregroundStyle(Color.paper.opacity(0.7))
             ForEach([blocks.openProblem, blocks.problem].compactMap { $0 }, id: \.self) { problem in
                 Label(problem, systemImage: "exclamationmark.triangle")
                     .font(.footnote)
                     .foregroundStyle(Color.redline)
             }
         }
-    }
-
-    private func headline(_ text: LocalizedStringKey) -> some View {
-        Text(text)
-            .font(.largeTitle.bold())
-            .monospacedDigit()
-            .foregroundStyle(Color.paper)
-            .contentTransition(.numericText(countsDown: true))
-    }
-
-    private func detail(_ text: LocalizedStringKey) -> some View {
-        Text(text)
-            .foregroundStyle(Color.paper.opacity(0.65))
+        .multilineTextAlignment(.center)
     }
 
     private var actions: some View {

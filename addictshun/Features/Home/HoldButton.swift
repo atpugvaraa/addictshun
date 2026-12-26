@@ -14,16 +14,16 @@ struct HoldButton: View {
     @State private var holding = false
 
     var body: some View {
-        label(.moss)
+        label(.amber)
             .overlay {
                 label(.crt)
-                    .background(Color.moss)
+                    .background(Color.amber)
                     .mask(alignment: .leading) {
                         Rectangle().scaleEffect(x: holding ? 1 : 0, anchor: .leading)
                     }
             }
             .clipShape(.capsule)
-            .overlay(Capsule().strokeBorder(Color.moss, lineWidth: 2))
+            .overlay(Capsule().strokeBorder(Color.amber, lineWidth: 2))
             .contentShape(.capsule)
             .scaleEffect(holding ? 0.97 : 1)
             .onLongPressGesture(minimumDuration: duration) {

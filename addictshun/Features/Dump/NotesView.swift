@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Everything written down so far, newest first, strung along the timeline.
+/// Everything written down so far, newest first, one slip each.
 struct NotesView: View {
     @Environment(DumpStore.self) private var store
 
@@ -13,7 +13,7 @@ struct NotesView: View {
         List {
             if let top = store.topTriggerThisWeek {
                 Text("This week, \(top.label) pulled you most.")
-                    .font(.title3.bold())
+                    .font(.signage(21, relativeTo: .title3))
                     .foregroundStyle(Color.paper)
                     .listRowInsets(EdgeInsets(top: 8, leading: 24, bottom: 8, trailing: 24))
                     .listRowBackground(Color.clear)
@@ -21,7 +21,7 @@ struct NotesView: View {
             }
             ForEach(store.dumps) { dump in
                 NoteRow(dump: dump)
-                    .listRowInsets(EdgeInsets(top: 0, leading: 24, bottom: 0, trailing: 24))
+                    .listRowInsets(EdgeInsets(top: 6, leading: 20, bottom: 6, trailing: 20))
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
             }
@@ -49,36 +49,35 @@ private struct NoteRow: View {
     let dump: Dump
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             Text(dump.text)
-                .foregroundStyle(Color.paper)
-            Text(details)
-                .font(.footnote)
-                .foregroundStyle(Color.paper.opacity(0.55))
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.leading, 24)
-        .padding(.vertical, 12)
-        .background(alignment: .topLeading) {
-            ZStack(alignment: .top) {
-                Rectangle()
-                    .fill(Color.amber.opacity(0.35))
-                    .frame(width: 2)
-                Circle()
-                    .fill(dump.cameFromUrge ? Color.redline : .amber)
-                    .frame(width: 10, height: 10)
-                    .padding(.top, 17)
+                .font(.typed(17))
+            HStack(alignment: .firstTextBaseline) {
+                Text(details)
+                    .font(.typed(13, relativeTo: .footnote))
+                    .opacity(0.65)
+                Spacer()
+                if dump.cameFromUrge {
+                    Text("nudged")
+                        .font(.signage(13, relativeTo: .footnote))
+                        .foregroundStyle(Color.redline)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Color.redline, lineWidth: 1.5))
+                        .rotationEffect(.degrees(-4))
+                }
             }
-            .frame(width: 10)
-            .accessibilityHidden(true)
         }
+        .foregroundStyle(Color.crt)
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.paper, in: .rect(cornerRadius: 6))
         .accessibilityElement(children: .combine)
     }
 
     private var details: String {
         var parts = [dump.createdAt.formatted(.dateTime.day().month().hour().minute())]
         if let trigger = dump.trigger { parts.append("after \(trigger.label)") }
-        if dump.cameFromUrge { parts.append("from a nudge") }
         return parts.joined(separator: ", ")
     }
 }

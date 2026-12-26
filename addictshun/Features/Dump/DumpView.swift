@@ -21,31 +21,32 @@ struct DumpView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
+                // A form on the desk: the question, room to type, and boxes to tick.
                 VStack(alignment: .leading, spacing: 12) {
                     Text(fromUrge ? "you were reaching for something. what is it?" : "what's in your head?")
-                        .font(.title3.bold())
-                        .foregroundStyle(Color.paper)
+                        .font(.signage(21, relativeTo: .title3))
 
                     TextEditor(text: $text)
                         .focused($editorFocused)
                         .scrollContentBackground(.hidden)
-                        .foregroundStyle(Color.paper)
+                        .font(.typed(17))
+                        .tint(.redline)
                         .frame(height: 110)
-                        .padding(10)
-                        .background(Color.crt, in: .rect(cornerRadius: 18))
                         .overlay(alignment: .topLeading) {
                             if text.isEmpty {
                                 Text("Hindi, English, half sentences. Nobody reads this but you.")
-                                    .foregroundStyle(Color.paper.opacity(0.4))
-                                    .padding(.top, 18)
-                                    .padding(.horizontal, 15)
+                                    .font(.typed(17))
+                                    .foregroundStyle(Color.crt.opacity(0.45))
+                                    .padding(.top, 8)
+                                    .padding(.horizontal, 5)
                                     .allowsHitTesting(false)
                             }
                         }
 
+                    Divider().overlay(Color.walnut)
+
                     Text("what came right before?")
-                        .font(.headline)
-                        .foregroundStyle(Color.paper)
+                        .font(.signage(17, relativeTo: .headline))
 
                     // One row, so it stays above the keyboard.
                     ScrollView(.horizontal) {
@@ -56,15 +57,17 @@ struct DumpView: View {
                         }
                     }
                     .scrollIndicators(.hidden)
-                    .scrollClipDisabled()
                 }
+                .foregroundStyle(Color.crt)
+                .padding(16)
+                .background(Color.paper, in: .rect(cornerRadius: 8))
                 .frame(maxWidth: 500)
                 .padding(.horizontal, 24)
                 .padding(.vertical, 8)
                 .frame(maxWidth: .infinity)
             }
             .safeAreaInset(edge: .bottom) {
-                Button("save note") {
+                Button("file it") {
                     store.add(Dump(
                         text: text.trimmingCharacters(in: .whitespacesAndNewlines),
                         trigger: trigger,
@@ -100,11 +103,12 @@ struct DumpView: View {
             trigger = selected ? nil : option
         } label: {
             Text(option.label)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(selected ? Color.crt : .paper)
+                .font(.typed(15, relativeTo: .subheadline))
+                .foregroundStyle(selected ? Color.paper : .crt)
                 .padding(.horizontal, 16)
                 .frame(minHeight: 44)
-                .background(selected ? Color.amber : .walnut, in: .capsule)
+                .background(selected ? Color.crt : .clear, in: .rect(cornerRadius: 4))
+                .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(Color.walnut))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])

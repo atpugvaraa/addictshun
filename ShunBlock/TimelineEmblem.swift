@@ -61,12 +61,12 @@ enum TimelineEmblem {
                 controlPoint1: CGPoint(x: start.x + 88, y: start.y + offset * 0.3),
                 controlPoint2: CGPoint(x: end.x - 50 + offset, y: end.y - 74)
             )
-            stroke(branch, i == 2 ? .amber : .amber.withAlphaComponent(0.5), i == 2 ? 7 : 2.5)
+            stroke(branch, i == 2 ? .amber : .amber.withAlphaComponent(0.5), i == 2 ? 5 : 2)
         }
         let tip = UIBezierPath(ovalIn: CGRect(x: end.x - 12, y: end.y - 12, width: 24, height: 24))
         UIColor.crt.setFill()
         tip.fill()
-        stroke(tip, reach > 0.75 ? .redline : .amber, 6)
+        stroke(tip, reach > 0.75 ? .redline : .amber, 4.5)
         UIColor.paper.setFill()
         UIBezierPath(ovalIn: CGRect(x: start.x - 9, y: start.y - 9, width: 18, height: 18)).fill()
     }

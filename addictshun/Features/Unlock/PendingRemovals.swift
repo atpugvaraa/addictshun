@@ -17,7 +17,7 @@ struct PendingRemovals: View {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("^[\(removal.selection.count) unticked block](inflect: true)")
-                            .foregroundStyle(Color.paper)
+                            .font(.typed(16))
                         Group {
                             if isOpen {
                                 Text("open for \(Text(timerInterval: context.date...removal.endsAt, countsDown: true))")
@@ -27,17 +27,18 @@ struct PendingRemovals: View {
                             }
                         }
                         .font(.footnote)
-                        .foregroundStyle(Color.paper.opacity(0.65))
+                        .foregroundStyle(Color.crt.opacity(0.7))
                     }
                     Spacer()
                     Button(isOpen ? "block now" : "keep blocked") { model.keepBlocked(removal.id) }
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.amber)
+                        .foregroundStyle(Color.redline)
                         .frame(minHeight: 44)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
-                .background(Color.crt, in: .rect(cornerRadius: 16))
+                .foregroundStyle(Color.crt)
+                .background(Color.paper, in: .rect(cornerRadius: 6))
             }
         }
     }

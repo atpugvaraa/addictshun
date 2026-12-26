@@ -12,7 +12,19 @@ extension Color {
     static let amber = Color(uiColor: .amber)
     static let paper = Color(uiColor: .paper)
     static let redline = Color(uiColor: .redline)
-    static let moss = Color(uiColor: .moss)
+    static let shell = Color(uiColor: .shell)
+}
+
+extension Font {
+    /// Office signage: headings and the readout.
+    static func signage(_ size: CGFloat, relativeTo style: TextStyle = .title2) -> Font {
+        .custom("Futura-Medium", size: size, relativeTo: style)
+    }
+
+    /// Paperwork: anything you wrote yourself, or a slip about it.
+    static func typed(_ size: CGFloat, relativeTo style: TextStyle = .body) -> Font {
+        .custom("AmericanTypewriter", size: size, relativeTo: style)
+    }
 }
 
 /// The shield's two buttons: a filled one for the main thing, a quiet one for the other.

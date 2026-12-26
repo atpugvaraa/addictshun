@@ -17,6 +17,6 @@ extension UIColor {
     static let amber = UIColor(hex: 0xF2A33A)
     static let paper = UIColor(hex: 0xEAD9B8)
     static let redline = UIColor(hex: 0xD4532E)
-    /// Only for walking and what it earns.
-    static let moss = UIColor(hex: 0x6FA36B)
+    /// The burnt orange of the device on the home screen.
+    static let shell = UIColor(hex: 0xC06A2B)
 }
