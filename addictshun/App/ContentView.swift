@@ -42,9 +42,7 @@ struct ContentView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text("addictshun")
-                        .font(.signage(20, relativeTo: .headline))
-                        .foregroundStyle(Color.paper)
+                    IconTitle()
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     NavigationLink {
